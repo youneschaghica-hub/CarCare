@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'vehicles_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -12,25 +13,41 @@ class HomeScreen extends StatelessWidget {
         foregroundColor: Colors.white,
         centerTitle: true,
       ),
-      body: const Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: ListView(
           children: [
-            Icon(
-              Icons.directions_car,
-              size: 100,
-              color: Colors.blue,
-            ),
-            SizedBox(height: 20),
-            Text(
+            const Text(
               'Bienvenue sur CarCare',
               style: TextStyle(
-                fontSize: 25,
+                fontSize: 26,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 10),
-            Text('Gérez facilement votre véhicule'),
+            const SizedBox(height: 10),
+            const Text('Votre tableau de bord automobile'),
+            const SizedBox(height: 25),
+            Card(
+              child: ListTile(
+                leading: const Icon(
+                  Icons.directions_car,
+                  color: Colors.blue,
+                  size: 35,
+                ),
+                title: const Text('Mes véhicules'),
+                subtitle: const Text('Gérer mes véhicules'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          const VehiclesScreen(),
+                    ),
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),
