@@ -3,6 +3,7 @@ import 'vehicles_screen.dart';
 import 'maintenance_screen.dart';
 import 'expenses_screen.dart';
 import 'history_screen.dart';
+import 'vehicle_status_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -65,6 +66,13 @@ class HomeScreen extends StatelessWidget {
               'Gérer mes véhicules',
               Icons.directions_car,
               const VehiclesScreen(),
+            ),
+            menuCard(
+              context,
+              'État du véhicule',
+              'Suivre les composants du véhicule',
+              Icons.monitor_heart,
+              const VehicleStatusScreen(),
             ),
             menuCard(
               context,
