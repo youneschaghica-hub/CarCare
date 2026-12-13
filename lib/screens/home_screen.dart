@@ -4,6 +4,7 @@ import 'maintenance_screen.dart';
 import 'expenses_screen.dart';
 import 'history_screen.dart';
 import 'vehicle_status_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -94,6 +95,13 @@ class HomeScreen extends StatelessWidget {
               'Consulter les anciennes interventions',
               Icons.history,
               const HistoryScreen(),
+            ),
+            menuCard(
+              context,
+              'Mon profil',
+              'Gérer mes informations personnelles',
+              Icons.person,
+              const ProfileScreen(),
             ),
           ],
         ),
