@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'vehicles_screen.dart';
 import 'maintenance_screen.dart';
 import 'expenses_screen.dart';
+import 'history_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -78,6 +79,13 @@ class HomeScreen extends StatelessWidget {
               'Consulter les dépenses automobiles',
               Icons.account_balance_wallet,
               const ExpensesScreen(),
+            ),
+            menuCard(
+              context,
+              'Historique',
+              'Consulter les anciennes interventions',
+              Icons.history,
+              const HistoryScreen(),
             ),
           ],
         ),
