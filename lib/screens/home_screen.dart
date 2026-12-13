@@ -1,8 +1,38 @@
 import 'package:flutter/material.dart';
 import 'vehicles_screen.dart';
+import 'maintenance_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
+
+  Widget menuCard(
+    BuildContext context,
+    String title,
+    String subtitle,
+    IconData icon,
+    Widget screen,
+  ) {
+    return Card(
+      child: ListTile(
+        leading: Icon(
+          icon,
+          color: Colors.blue,
+          size: 35,
+        ),
+        title: Text(title),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => screen,
+            ),
+          );
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,26 +57,19 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 10),
             const Text('Votre tableau de bord automobile'),
             const SizedBox(height: 25),
-            Card(
-              child: ListTile(
-                leading: const Icon(
-                  Icons.directions_car,
-                  color: Colors.blue,
-                  size: 35,
-                ),
-                title: const Text('Mes véhicules'),
-                subtitle: const Text('Gérer mes véhicules'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                          const VehiclesScreen(),
-                    ),
-                  );
-                },
-              ),
+            menuCard(
+              context,
+              'Mes véhicules',
+              'Gérer mes véhicules',
+              Icons.directions_car,
+              const VehiclesScreen(),
+            ),
+            menuCard(
+              context,
+              'Entretien',
+              'Gérer les entretiens automobiles',
+              Icons.build,
+              const MaintenanceScreen(),
             ),
           ],
         ),
