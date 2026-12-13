@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import '../models/vehicle.dart';
 
 class AddVehicleScreen extends StatefulWidget {
-  const AddVehicleScreen({super.key});
+  final Vehicle? vehicle;
+
+  const AddVehicleScreen({super.key, this.vehicle});
 
   @override
   State<AddVehicleScreen> createState() =>
@@ -16,6 +18,18 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   final modelController = TextEditingController();
   final yearController = TextEditingController();
   final mileageController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+
+    if (widget.vehicle != null) {
+      brandController.text = widget.vehicle!.brand;
+      modelController.text = widget.vehicle!.model;
+      yearController.text = widget.vehicle!.year.toString();
+      mileageController.text = widget.vehicle!.mileage.toString();
+    }
+  }
 
   @override
   void dispose() {
@@ -43,7 +57,11 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Ajouter un véhicule'),
+        title: Text(
+          widget.vehicle == null
+              ? 'Ajouter un véhicule'
+              : 'Modifier un véhicule',
+        ),
         backgroundColor: Colors.blue.shade800,
         foregroundColor: Colors.white,
       ),
@@ -86,11 +104,13 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                 ),
                 validator: (value) {
                   final year = int.tryParse(value?.trim() ?? '');
+
                   if (year == null ||
                       year < 1886 ||
                       year > DateTime.now().year + 1) {
                     return 'Année invalide';
                   }
+
                   return null;
                 },
               ),
@@ -104,9 +124,11 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                 ),
                 validator: (value) {
                   final km = int.tryParse(value?.trim() ?? '');
+
                   if (km == null || km < 0) {
                     return 'Kilométrage invalide';
                   }
+
                   return null;
                 },
               ),

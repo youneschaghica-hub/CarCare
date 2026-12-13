@@ -26,6 +26,54 @@ class _VehiclesScreenState extends State<VehiclesScreen> {
     }
   }
 
+  Future<void> editVehicle(int index) async {
+    final vehicle = await Navigator.push<Vehicle>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AddVehicleScreen(
+          vehicle: VehicleService.vehicles[index],
+        ),
+      ),
+    );
+
+    if (vehicle != null && mounted) {
+      setState(() {
+        VehicleService.updateVehicle(index, vehicle);
+      });
+    }
+  }
+
+  Future<void> deleteVehicle(int index) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Supprimer le véhicule'),
+        content: const Text(
+          'Voulez-vous vraiment supprimer ce véhicule ?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Annuler'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text(
+              'Supprimer',
+              style: TextStyle(color: Colors.red),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true && mounted) {
+      setState(() {
+        VehicleService.deleteVehicle(index);
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final vehicles = VehicleService.vehicles;
@@ -59,16 +107,26 @@ class _VehiclesScreenState extends State<VehiclesScreen> {
                     subtitle: Text(
                       '${vehicle.year} - ${vehicle.mileage} km',
                     ),
-                    trailing: IconButton(
-                      icon: const Icon(
-                        Icons.delete,
-                        color: Colors.red,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          VehicleService.deleteVehicle(index);
-                        });
-                      },
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          tooltip: 'Modifier',
+                          icon: const Icon(
+                            Icons.edit,
+                            color: Colors.blue,
+                          ),
+                          onPressed: () => editVehicle(index),
+                        ),
+                        IconButton(
+                          tooltip: 'Supprimer',
+                          icon: const Icon(
+                            Icons.delete,
+                            color: Colors.red,
+                          ),
+                          onPressed: () => deleteVehicle(index),
+                        ),
+                      ],
                     ),
                   ),
                 );
