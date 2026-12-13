@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'vehicles_screen.dart';
 import 'maintenance_screen.dart';
+import 'expenses_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -70,6 +71,13 @@ class HomeScreen extends StatelessWidget {
               'Gérer les entretiens automobiles',
               Icons.build,
               const MaintenanceScreen(),
+            ),
+            menuCard(
+              context,
+              'Dépenses',
+              'Consulter les dépenses automobiles',
+              Icons.account_balance_wallet,
+              const ExpensesScreen(),
             ),
           ],
         ),
