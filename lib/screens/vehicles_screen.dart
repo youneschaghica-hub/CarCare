@@ -11,7 +11,6 @@ class VehiclesScreen extends StatefulWidget {
 }
 
 class _VehiclesScreenState extends State<VehiclesScreen> {
-
   Future<void> addVehicle() async {
     final vehicle = await Navigator.push<Vehicle>(
       context,
@@ -59,6 +58,17 @@ class _VehiclesScreenState extends State<VehiclesScreen> {
                     ),
                     subtitle: Text(
                       '${vehicle.year} - ${vehicle.mileage} km',
+                    ),
+                    trailing: IconButton(
+                      icon: const Icon(
+                        Icons.delete,
+                        color: Colors.red,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          VehicleService.deleteVehicle(index);
+                        });
+                      },
                     ),
                   ),
                 );
